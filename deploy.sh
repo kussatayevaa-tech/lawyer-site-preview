@@ -40,6 +40,7 @@ test -s yurist/almaty/index.html || { echo "ОШИБКА: нет городск�
 test -s stati/yurist-ili-advokat/index.html || { echo "ОШИБКА: нет новой статьи"; exit 1; }
 test "$(find . -name 'index.html' | wc -l)" -ge 70 || { echo "ОШИБКА: страниц меньше, чем должно быть"; exit 1; }
 test -s assets/site.css || { echo "ОШИБКА: нет стилей"; exit 1; }
+test -s llms.txt || { echo "ОШИБКА: нет llms.txt"; exit 1; }
 grep -q 'rel="canonical"' index.html || { echo "ОШИБКА: нет canonical"; exit 1; }
 if grep -rl 'name="robots"' --include='*.html' . | grep .; then
   echo "ОШИБКА: запрет индексации остался, ничего не меняю"; exit 1
@@ -48,6 +49,24 @@ echo "  страниц: $(find . -name 'index.html' | wc -l), адресов в 
 
 cat > robots.txt <<'EOF'
 User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://kussatayev.kz/sitemap.xml
